@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:functions": "node backend/local-functions-server.mjs",
+    "dev:local": "VITE_LOCAL_FUNCTIONS_BASE_URL=http://localhost:8787 vite",
     "build": "vite build",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",

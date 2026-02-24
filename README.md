@@ -28,6 +28,39 @@ VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
 
 Run the app: `npm run dev`
 
+## Local backend functions (for migration testing)
+
+If you migrated from Base44 and want to test the app locally without deploying serverless functions, run the local mock backend:
+
+1. Terminal 1:
+
+```bash
+npm run dev:functions
+```
+
+2. Terminal 2:
+
+```bash
+npm run dev:local
+```
+
+This enables local implementations for these functions:
+
+- `createPayPalOrder`
+- `capturePayPalPayment`
+- `connectCRM`
+- `testCRMConnection`
+- `syncContactsToCRM`
+- `syncContactToCRM`
+- `sendContactToCRM`
+- `trackQRScan` (available as `http://localhost:8787/trackQRScan?slug=...`)
+
+Optional env vars for local backend:
+
+- `LOCAL_FUNCTIONS_PORT` (default: `8787`)
+- `LOCAL_FRONTEND_URL` (default: `http://localhost:5173`)
+- `VITE_LOCAL_FUNCTIONS_BASE_URL` (used by frontend, default in script: `http://localhost:8787`)
+
 **Publish your changes**
 
 Open [Base44.com](http://Base44.com) and click on Publish.
